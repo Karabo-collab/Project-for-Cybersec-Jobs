@@ -2,29 +2,29 @@ import bcrypt
 
 
 
-def password_hasher(password):
+def passwords_hasher(password):
     """
-    This function accepts a password string,
+    This function accepts a passwords string,
     encodes it into bytes,
     generates a random salt,
     and returns the bcrypt hash.
     """
 
-    encoded_password = password.encode("utf-8")
+    encoded_passwords = passwords.encode("utf-8")
 
     salt = bcrypt.gensalt()
 
-    hashed_password = bcrypt.hashpw(
-        encoded_password,
+    hashed_passwords = bcrypt.hashpw(
+        encoded_passwords,
         salt
     )
 
-    return hashed_password
+    return hashed_passwords
 
 
-user_password = input("Enter a password: ")
+user_passwords = input("Enter a password: ")
 
-hashed_password = password_hasher(user_password)
+hashed_passwords = password_hasher(user_passwords)
 
-print(f"Original Password: {user_password}")
-print(f"Hashed Password: {hashed_password.decode()}")
+print(f"Original Passwords: {user_passwords}")
+print(f"Hashed Passwords: {hashed_passwords.decode()}")
